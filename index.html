@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baba's Restaurant | Dubai Elite Dining</title>
+    
+    <!-- Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- UI Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --gold: #C5A059;
+            --gold-bright: #E2C68E;
+            --bg-dark: #080808;
+            --surface: #121212;
+            --text-light: #F5F5F5;
+            --text-dim: #999999;
+            --border: rgba(197, 160, 89, 0.15);
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .serif { font-family: 'Cormorant Garamond', serif; }
+        .accent { font-family: 'Cinzel', serif; letter-spacing: 2px; }
+
+        /* --- Global Layout --- */
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .section-padding { padding: 100px 0; }
+        .gold-text { color: var(--gold); }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1.5rem 0;
+            transition: var(--transition); border-bottom: 1px solid transparent;
+        }
+        nav.scrolled {
+            background: rgba(8, 8, 8, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { text-decoration: none; text-align: center; }
+        .logo-main { font-size: 1.8rem; letter-spacing: 6px; color: var(--gold); font-weight: 700; line-height: 1; }
+        .logo-sub { font-size: 0.6rem; letter-spacing: 4px; color: var(--text-dim); text-transform: uppercase; }
+
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { 
+            text-decoration: none; color: var(--text-light); font-size: 0.7rem; 
+            text-transform: uppercase; letter-spacing: 2px; transition: var(--transition); opacity: 0.8;
+        }
+        .nav-links a:hover { color: var(--gold); opacity: 1; }
+
+        .nav-actions { position: relative; cursor: pointer; color: var(--gold); transition: var(--transition); }
+        .cart-count { 
+            position: absolute; top: -10px; right: -12px; background: white; color: black; 
+            font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 10px;
+        }
+
+        /* --- Hero --- */
+        #hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover; background-position: center;
+        }
+        .hero-content h4 { text-transform: uppercase; letter-spacing: 8px; font-size: 0.8rem; color: var(--gold); margin-bottom: 1.5rem; }
+        .hero-content h1 { font-size: clamp(3.5rem, 10vw, 7.5rem); line-height: 0.9; margin-bottom: 3rem; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 12px; padding: 18px 40px;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 3px; font-size: 0.7rem;
+            font-weight: 600; transition: var(--transition); border: 1px solid transparent; cursor: pointer;
+        }
+        .btn-gold { background: var(--gold); color: #000; }
+        .btn-gold:hover { background: white; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(197,160,89,0.3); }
+        .btn-outline { border: 1px solid var(--gold); color: var(--gold); }
+        .btn-outline:hover { background: var(--gold); color: #000; }
+
+        /* --- Menu Section --- */
+        .filter-container { display: flex; justify-content: center; gap: 40px; margin-bottom: 60px; border-bottom: 1px solid var(--border); }
+        .filter-tab {
+            background: none; border: none; color: var(--text-dim); padding: 15px 0;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+            position: relative; cursor: pointer; transition: var(--transition);
+        }
+        .filter-tab.active { color: #fff; }
+        .filter-tab.active:after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--gold); }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .menu-card { background: var(--surface); border: 1px solid transparent; transition: var(--transition); overflow: hidden; }
+        .menu-card:hover { border-color: var(--gold); transform: translateY(-8px); }
+        
+        .img-box { position: relative; width: 100%; padding-top: 65%; overflow: hidden; }
+        .menu-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: 1.5s ease; }
+        .menu-card:hover .menu-img { transform: scale(1.1); }
+        
+        .menu-body { padding: 25px; }
+        .cat-label { font-size: 0.6rem; color: var(--gold); letter-spacing: 2px; font-weight: 700; margin-bottom: 10px; display: block; }
+        .item-title { font-size: 1.2rem; margin-bottom: 8px; color: #fff; font-weight: 500; }
+        .item-desc { font-size: 0.8rem; color: var(--text-dim); line-height: 1.6; height: 40px; overflow: hidden; margin-bottom: 20px; }
+        .item-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; }
+        
+        .btn-add {
+            background: transparent; border: 1px solid var(--gold); color: var(--gold);
+            font-size: 0.6rem; font-weight: 700; padding: 8px 20px; letter-spacing: 1px; transition: 0.3s;
+        }
+        .btn-add:hover { background: var(--gold); color: #000; }
+
+        /* --- Gallery Section --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 15px;
+        }
+        .gallery-item { overflow: hidden; position: relative; border: 1px solid var(--border); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); filter: grayscale(40%); }
+        .gallery-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+        .gallery-item.wide { grid-column: span 2; }
+        .gallery-item.tall { grid-row: span 2; }
+
+        /* --- Reviews Section --- */
+        .reviews-container { display: flex; gap: 30px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: none; }
+        .review-card { 
+            min-width: 350px; background: var(--surface); padding: 40px; 
+            border: 1px solid var(--border); position: relative;
+        }
+        .stars { color: var(--gold); margin-bottom: 15px; font-size: 0.8rem; }
+        .review-text { font-style: italic; color: var(--text-dim); font-size: 0.9rem; margin-bottom: 20px; }
+        .review-author { font-weight: 600; color: #fff; letter-spacing: 1px; font-size: 0.8rem; text-transform: uppercase; }
+
+        /* --- Location Section --- */
+        .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .map-frame { height: 450px; border: 1px solid var(--border); filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%); }
+
+        /* --- Sidebar Cart --- */
+        #cartSidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 100vh;
+    background: #050505;
+    z-index: 2000;
+
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+}
+
+#cartSidebar.active {
+    transform: translateX(0);
+}
+        #overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1999; display: none; backdrop-filter: blur(8px); }
+
+        .cart-item { display: flex; gap: 15px; padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); align-items: center; }
+        .cart-item img { width: 50px; height: 50px; object-fit: cover; border: 1px solid var(--border); }
+        .qty-controls { display: flex; align-items: center; gap: 15px; margin-top: 5px; color: var(--gold); cursor: pointer; }
+
+        /* --- Reservations --- */
+        .booking-wrapper { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); background: #0a0a0a; }
+        .booking-form-side { padding: 4rem; }
+        .booking-info-side { padding: 4rem; background: rgba(197, 160, 89, 0.03); border-left: 1px solid var(--border); }
+        
+        .form-group { margin-bottom: 2rem; }
+        .form-group label { display: block; font-size: 0.65rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+        .form-group input { 
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border); 
+            padding: 10px 0; color: #fff; font-size: 1rem; transition: 0.3s;
+        }
+        .form-group input:focus { outline: none; border-bottom-color: #fff; }
+
+        /* --- Animations --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .booking-wrapper, .location-grid { grid-template-columns: 1fr; }
+            #cartSidebar { width: 100%; right: -100%; }
+            .nav-links { display: none; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+            .gallery-item.wide, .gallery-item.tall { grid-column: span 1; grid-row: span 1; }
+        }
+        .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--gold);
+    color: black;
+    padding: 15px 25px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: 0.4s;
+    z-index: 3000;
+}
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+    /* --- Professional Footer --- */
+        footer {
+            background-color: #050505;
+            padding: 100px 0 40px;
+            border-top: 1px solid var(--border);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        .footer-logo-box .logo { text-align: left; }
+        .footer-heading {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .footer-links a:hover { color: var(--gold); transform: translateX(5px); }
+        
+        .footer-newsletter p { color: var(--text-dim); font-size: 0.85rem; margin-bottom: 20px; }
+        .newsletter-form { display: flex; border-bottom: 1px solid var(--border); }
+        .newsletter-form input {
+            background: transparent;
+            border: none;
+            padding: 12px 0;
+            color: #fff;
+            flex-grow: 1;
+            font-size: 0.8rem;
+        }
+        .newsletter-form input:focus { outline: none; }
+        .newsletter-form button {
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            cursor: pointer;
+            padding: 0 10px;
+            font-size: 1rem;
+        }
+
+        .social-links { display: flex; gap: 20px; margin-top: 30px; }
+        .social-links a {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        .social-links a:hover { color: var(--gold); transform: translateY(-3px); }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Scroll Progress */
+        .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); z-index: 2001; transition: width 0.1s; }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <div id="overlay" onclick="toggleCart()"></div>
+
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-main accent">BABA'S</span>
+                <span class="logo-sub">Restaurant</span>
+            </a>
+            <div class="nav-links">
+                <a href="#hero">Residence</a>
+                <a href="#menu">The Selection</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#booking">Reservations</a>
+                <a href="#reviews">Reviews</a>
+            </div>
+            <div class="nav-actions" onclick="toggleCart()">
+                <i class="bi bi-handbag fs-4"></i>
+                <span id="cartCount" class="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h4 class="reveal">Authentic Indian Cuisine</h4>
+            <h1 class="serif reveal">Taste the <br><span class="gold-text">Tradition</span></h1>
+            <div class="reveal" style="display: flex; gap: 20px; justify-content: center;">
+                <a href="#menu" class="btn btn-gold">Explore Menu</a>
+                <a href="#booking" class="btn btn-outline">Book A Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy/About Section -->
+    <section id="about" class="section-padding container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+            <div class="reveal">
+                <img src="https://images.unsplash.com/photo-1577106263724-2c8e03bfe9cf?auto=format&fit=crop&q=80&w=800" style="width: 100%; border: 1px solid var(--border); padding: 10px;">
+            </div>
+            <div class="reveal">
+                <h4 class="gold-text" style="letter-spacing: 5px;">EST. 1 December 2020.</h4>
+                <h2 class="serif" style="font-size: 3.5rem; margin-bottom: 2rem;">Culinary Artistry in <br>The Heart of Dubai</h2>
+                <p style="color: var(--text-dim); margin-bottom: 2rem;">Baba's Restaurant is a sanctuary of flavor, bridging ancient recipes with the sophisticated atmosphere of Sheikh Zayed Road. Every dish is a curated masterpiece.</p>
+                <div style="display: flex; gap: 40px;">
+                    <div><h3 class="serif gold-text" style="font-size: 2.5rem;">5+</h3><p class="accent" style="font-size: 0.6rem;">YEARS OF EXCELLENCE</p></div>
+                    <div><h3 class="serif gold-text" style="font-size: 2.5rem;">5★</h3><p class="accent" style="font-size: 0.6rem;">SERVICE STANDARD</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-padding container">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 class="serif reveal" style="font-size: 3.5rem;">The Selection</h2>
+        </div>
+        <div class="filter-container reveal">
+            <button class="filter-tab active" onclick="filterMenu('all', this)">Collective</button>
+            <button class="filter-tab" onclick="filterMenu('veg', this)">Garden (Veg)</button>
+            <button class="filter-tab" onclick="filterMenu('non-veg', this)">Prime (Non-Veg)</button>
+        </div>
+        <div class="menu-grid reveal" id="menuGrid"></div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding container">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h4 class="gold-text" style="letter-spacing: 5px;">VISUAL JOURNEY</h4>
+            <h2 class="serif" style="font-size: 3.5rem;">Our Ambiance</h2>
+        </div>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item tall"><img src="https://image2url.com/r2/default/images/1772657824109-ee08a8a4-1233-45ea-b582-0cb092aa898a.jpeg" alt="Restaurant Ambiance"></div>
+            <div class="gallery-item"><img src="https://image2url.com/r2/default/images/1772657963200-6d1d1fb9-260a-4a81-9e51-72ec595b3fe9.jpeg" alt="Exotic Dish"></div>
+            <div class="gallery-item wide"><img src="https://image2url.com/r2/default/images/1772658035840-659088fa-f68a-400b-877b-78862034e804.jpeg" alt="Dining Area"></div>
+            <div class="gallery-item"><img src="https://image2url.com/r2/default/images/1772658075763-b5a51829-30f5-4386-98aa-2f3f457116b8.jpeg" alt="Dessert"></div>
+            <div class="gallery-item"><img src="https://image2url.com/r2/default/images/1772658125805-2fb11cbf-69a4-486f-826b-78d21a430968.jpeg" alt="Chef Special"></div>
+            <div class="gallery-item"><img src="https://image2url.com/r2/default/images/1772658174248-33ef4f0a-a112-4af0-b7e7-57c9f21db328.jpeg" alt="Bar Area"></div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section-padding" style="background: #050505;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h4 class="gold-text" style="letter-spacing: 5px;">GUEST EXPERIENCES</h4>
+                <h2 class="serif" style="font-size: 3.5rem;">Elite Reviews</h2>
+            </div>
+            <div class="reviews-container ">
+                <div class="review-card reveal">
+                    <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="review-text">"The Wagyu Tomahawk was an absolute dream. The ambiance perfectly captures the luxury of Dubai."</p>
+                    <p class="review-author">Sarah Jenkins - Food Critic</p>
+                </div>
+                <div class="review-card reveal">
+                    <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="review-text">"Hands down the best service on Sheikh Zayed Road. The Black Truffle Risotto is a must-try."</p>
+                    <p class="review-author">Ashok Singh</p>
+                </div>
+                <div class="review-card reveal">
+                    <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="review-text">"A sanctuary of flavor. The attention to detail in every dish is simply unmatched."</p>
+                    <p class="review-author">Kishan Kumar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="section-padding container">
+        <div class="location-grid reveal">
+            <div class="map-container">
+                <iframe 
+                    class="map-frame"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14439.4623164925!2d55.2690!3d25.2048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43348a67e245%3A0xf35f976f58a1!2sSheikh%20Zayed%20Rd%20-%20Dubai!5e0!3m2!1sen!2sae!4v1710000000000!5m2!1sen!2sae" 
+                    width="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+            <div>
+                <h4 class="gold-text" style="letter-spacing: 5px;">FIND US</h4>
+                <h2 class="serif" style="font-size: 3rem; margin-bottom: 2rem;">Visit Our Residence</h2>
+                <div style="margin-bottom: 2rem;">
+                    <p class="accent gold-text" style="font-size: 0.7rem; margin-bottom: 5px;">ADDRESS</p>
+                    <p style="color: var(--text-dim);">DXB Tower, Level 42, Sheikh Zayed Road, Dubai, UAE</p>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <p class="accent gold-text" style="font-size: 0.7rem; margin-bottom: 5px;">HOURS</p>
+                    <p style="color: var(--text-dim);">Daily: 12:00 PM – 04:00 AM</p>
+                </div>
+                <a href="https://maps.google.com" target="_blank" class="btn btn-outline">Get Directions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservations Section -->
+    <section id="booking" class="section-padding container">
+        <div class="booking-wrapper reveal">
+            <div class="booking-form-side">
+                <h2 class="serif" style="font-size: 3rem; margin-bottom: 3rem;">Secure a Table</h2>
+                <form id="resForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="resName" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="resDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Guests</label>
+                            <input type="number" id="resSize" min="1" value="2" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 2rem;">Confirm via WhatsApp</button>
+                </form>
+            </div>
+            <div class="booking-info-side">
+                <h3 class="accent" style="font-size: 1rem; color: var(--gold); margin-bottom: 2rem;">DINING POLICIES</h3>
+                <ul style="list-style: none; color: var(--text-dim); font-size: 0.9rem;">
+                    <li style="margin-bottom: 1.5rem;"><i class="bi bi-clock me-3 gold-text"></i> Grace period of 15 minutes.</li>
+                    <li style="margin-bottom: 1.5rem;"><i class="bi bi-stars me-3 gold-text"></i> Smart Casual attire requested.</li>
+                    <li><i class="bi bi-telephone me-3 gold-text"></i> Groups over 12: +971 58 156 8931.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sidebar Cart -->
+    <div id="cartSidebar">
+        <div class="p-4 border-bottom border-white border-opacity-10 d-flex justify-content-between">
+            <span class="accent gold-text" style="font-size: 0.7rem;">YOUR SELECTION</span>
+            <i class="bi bi-x-lg" style="cursor: pointer;" onclick="toggleCart()"></i>
+        </div>
+        <div id="cartList" class="flex-grow-1 overflow-auto"></div>
+        <div class="p-5 bg-black border-top border-white border-opacity-5">
+            <div class="d-flex justify-content-between mb-4">
+                <span class="opacity-50 accent" style="font-size: 0.7rem;">ESTIMATED TOTAL</span>
+                <span id="totalPrice" class="gold-text fw-bold">AED 0</span>
+            </div>
+            <button class="btn btn-gold w-100" onclick="checkout()">RESERVE ORDER</button>
+        </div>
+    </div>
+
+        <!-- Professional Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo-box">
+                    <a href="#" class="logo">
+                        <span class="logo-main accent">BABA'S</span>
+                        <span class="logo-sub">Dubai Elite</span>
+                    </a>
+                    <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 25px; max-width: 300px;">
+                        Crafting unforgettable culinary memories since 1998. The pinnacle of authentic luxury dining in Dubai.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/babasdubai?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">The Residence</a></li>
+                        <li><a href="#menu">Menu Selection</a></li>
+                        <li><a href="#gallery">Visual Gallery</a></li>
+                        <li><a href="#booking">Book a Table</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+971581568931">+971 58 156 8931</a></li>
+                        <li><a href="mailto:info@babasdubai.com">info@babasdubai.com</a></li>
+                        <li><a href="#location">Find Our Location</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Mailing List</h4>
+                    <p>Subscribe to receive exclusive invitations to our seasonal tasting events.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit"><i class="bi bi-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2024 Baba's Restaurant Dubai. All rights reserved.</span>
+                <span>Designed for Excellence</span>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const menuData = [
+            { id: 1, name: 'Special Biryani Box', price: 34.00, type: 'non-veg', cat: 'STEAKHOUSE', desc: '45-day dry aged, 24K gold leaf finish.', img: 'https://image2url.com/r2/default/images/1772658174248-33ef4f0a-a112-4af0-b7e7-57c9f21db328.jpeg' },
+            { id: 2, name: 'Golden Ramadan Special Box', price: 99.00, type: 'non-veg', cat: 'ITALIAN', desc: 'Acquerello aged rice, fresh truffle shavings.', img: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&q=80&w=600' },
+            { id: 3, name: 'Saffron Glazed Paneer', price: 95, type: 'veg', cat: 'PERSIAN', desc: 'Kashmiri saffron infusion, charred peppers.', img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&q=80&w=600' },
+            { id: 4, name: 'Butter Poached Lobster', price: 220, type: 'non-veg', cat: 'MARINE', desc: 'Nova Scotia lobster, herb-infused butter.', img: 'https://images.unsplash.com/photo-1559715541-5daf8a0296d0?auto=format&fit=crop&q=80&w=600' },
+            { id: 5, name: 'Beluga Caviar Flight', price: 550, type: 'non-veg', cat: 'LUXURY', desc: 'Premium roe served with traditional blinis.', img: 'https://image2url.com/r2/default/images/1772658125805-2fb11cbf-69a4-486f-826b-78d21a430968.jpeg' },
+            { id: 6, name: 'Signature Lamb Shank', price: 185, type: 'non-veg', cat: 'ROAST', desc: '18-hour slow braised in heirloom spices.', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600' }
+        ];
+
+        let cart = [];
+
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            const items = filter === 'all' ? menuData : menuData.filter(i => i.type === filter);
+            items.forEach(item => {
+                grid.innerHTML += `
+                    <div class="menu-card reveal active">
+                        <div class="img-box"><img src="${item.img}" class="menu-img"></div>
+                        <div class="menu-body">
+                            <span class="cat-label">${item.cat}</span>
+                            <h3 class="item-title">${item.name}</h3>
+                            <p class="item-desc">${item.desc}</p>
+                            <div class="item-footer">
+                                <span class="fw-bold">AED ${item.price}</span>
+                                <button class="btn-add" onclick="addToCart(${item.id})">ADD</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterMenu(type, btn) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu(type);
+        }
+
+        function toggleCart() {
+        document.getElementById("cartSidebar").classList.toggle("active");
+}
+        function addToCart(id) {
+            const item = menuData.find(i => i.id === id);
+            const exists = cart.find(i => i.id === id);
+            if (exists) exists.qty++;
+            else cart.push({...item, qty: 1});
+            updateCart();
+            showToast();
+        }
+        function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+}
+        function updateQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            updateCart();
+        }
+
+        function updateCart() {
+            const list = document.getElementById('cartList');
+            const total = document.getElementById('totalPrice');
+            const count = document.getElementById('cartCount');
+            list.innerHTML = '';
+            let sum = 0; let totalQty = 0;
+
+            cart.forEach(item => {
+                sum += item.price * item.qty;
+                totalQty += item.qty;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between small"><span>${item.name}</span><span>AED ${item.price * item.qty}</span></div>
+                            <div class="qty-controls">
+                                <i class="bi bi-dash" onclick="updateQty(${item.id}, -1)"></i>
+                                <span class="text-white">${item.qty}</span>
+                                <i class="bi bi-plus" onclick="updateQty(${item.id}, 1)"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            total.innerText = `AED ${sum}`;
+            count.innerText = totalQty;
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            let msg = "*BABA'S ELITE ORDER*%0A%0A";
+            cart.forEach(i => msg += `• ${i.name} [x${i.qty}]%0A`);
+            msg += `%0A*TOTAL: ${document.getElementById('totalPrice').innerText}*`;
+            window.open(`https://wa.me/971581568931?text=${msg}`, '_blank');
+        }
+
+        document.getElementById('resForm').onsubmit = (e) => {
+            e.preventDefault();
+            const msg = `*NEW RESERVATION*%0A%0A*Name:* ${document.getElementById('resName').value}%0A*Date:* ${document.getElementById('resDate').value}%0A*Guests:* ${document.getElementById('resSize').value}`;
+            window.open(`https://wa.me/971581568931?text=${msg}`, '_blank');
+        };
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            if (window.scrollY > 100) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        window.onload = () => renderMenu();
+    </script>
+    <div id="toast" class="toast">Added to Selection</div>
+</body>
+</html>
